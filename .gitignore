@@ -1,0 +1,17 @@
+# Zero-bloat repo rules — commit source code only, never caches/dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+.next/
+coverage/
+*.log
+.env
+.DS_Store
+Thumbs.db
