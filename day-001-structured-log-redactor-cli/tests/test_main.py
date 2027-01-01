@@ -34,3 +34,26 @@ def test_main(monkeypatch, capsys, tmp_path):
         '{"line": "{{api_key}}"}\n'
     )
     assert captured.out == expected
+
+def test_main_no_output_file(monkeypatch, capsys, tmp_path):
+    log_file = tmp_path / "path" / "to" / "logfile.log"
+    log_file.parent.mkdir(parents=True, exist_ok=True)
+    log_file.write_text(
+        "user@example.com\n"
+        "abc1234567890abcdef1234567890abcdef\n"
+        "123-456-7890\n"
+        "abcdef1234567890abcdef1234567890\n",
+        encoding="utf-8"
+    )
+
+    monkeypatch.setattr("sys.argv", ["main.py", str(log_file)])
+    result = main()
+    assert result == 0
+    captured = capsys.readouterr()
+    expected = (
+        '{"line": "{{email}}"}\n'
+        '{"line": "{{token}}"}\n'
+        '{"line": "{{phone}}"}\n'
+        '{"line": "{{api_key}}"}\n'
+    )
+    assert captured.out == expected
